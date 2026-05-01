@@ -7,6 +7,7 @@ import ProfileSetup from './pages/ProfileSetup.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Matching from './pages/Matching.jsx';
 import RoommateDetail from './pages/RoommateDetail.jsx';
+import Apartments from './pages/Apartments.jsx';
 import ApartmentAnalyzer from './pages/ApartmentAnalyzer.jsx';
 import MapPage from './pages/MapPage.jsx';
 import AIAssistant from './pages/AIAssistant.jsx';
@@ -26,9 +27,11 @@ export default function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/matching" element={<Matching />} />
           <Route path="/roommates/:id" element={<RoommateDetail />} />
-          <Route path="/apartments" element={<ApartmentAnalyzer />} />
+          <Route path="/apartments" element={<Apartments />} />
+          <Route path="/apartments/analyze" element={<ApartmentAnalyzer />} />
           <Route path="/map" element={<MapPage />} />
-          <Route path="/assistant" element={<AIAssistant />} />
+          <Route path="/ai" element={<AIAssistant />} />
+          <Route path="/assistant" element={<Navigate to="/ai" />} />
           <Route path="/chat/:id" element={<MatchChat />} />
           <Route path="/profile" element={<MyProfile />} />
           <Route path="*" element={<Navigate to="/" />} />
